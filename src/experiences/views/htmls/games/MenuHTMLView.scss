@@ -1,0 +1,51 @@
+@use '../../../styles/abstracts/import.scss' as *;
+
+$ctaDelay: 4.2s;
+
+body {
+    > #app,
+    > #root {
+        .menu {
+            @include menuTexture;
+            color: $primary;
+            user-select: none;
+
+            .menu-shade {
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(ellipse at center, transparent 30%, rgba($black, 0.55) 100%);
+            }
+
+            .menu-cta {
+                @include textCta;
+                position: absolute;
+                bottom: toVw(330px);
+                left: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: toVw(40px);
+                width: 100%;
+                margin: 0;
+                animation:
+                    reveal-in $revealDuration $revealEase $ctaDelay both,
+                    menu-cta-pulse 1.6s ease-in-out $ctaDelay + $revealDuration infinite alternate;
+            }
+
+            .menu-cta-icon {
+                width: 1.2em;
+                height: 1.2em;
+            }
+        }
+    }
+}
+
+@keyframes menu-cta-pulse {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.45;
+    }
+}

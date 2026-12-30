@@ -1,0 +1,35 @@
+@use '../../../styles/abstracts/import.scss' as *;
+
+body {
+    > #app,
+    > #root {
+        .tutorial-captain {
+            @include tutorialPage;
+            @include tutorialCaptainControls;
+
+            .tutorial-captain-throttle {
+                @include videoContentBox(1438, 1438, (0.188, 0.192, 0.801, 0.777), 800px);
+                top: toVw(1170px);
+                left: toVw(1240px);
+            }
+
+            .tutorial-captain-steer {
+                @include videoContentBox(1446, 1446, (0.204, 0.225, 0.789, 0.789), 800px);
+                top: toVw(1180px);
+                left: toVw(3300px);
+            }
+
+            .tutorial-captain-device {
+                top: toVw(2080px);
+            }
+
+            .tutorial-captain-device-throttle {
+                left: toVw(1659px);
+            }
+
+            .tutorial-captain-device-steer {
+                left: toVw(3715px);
+            }
+        }
+    }
+}

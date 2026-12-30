@@ -1,0 +1,93 @@
+@use '../abstracts/import.scss' as *;
+
+$statsPanelWidth: 90px;
+$statsPanelHeight: 48px;
+$statsPanelCount: 3;
+$debugPanelMargin: 8px;
+$debugChangedColor: #ffb547;
+$debugBeforeColor: #7fb2ff;
+
+body {
+    .debug-panel {
+        --tp-blade-value-width: 150px;
+
+        position: fixed;
+        top: $debugPanelMargin;
+        right: $debugPanelMargin;
+        width: 380px;
+        max-height: calc(100vh - #{$debugPanelMargin * 2});
+        overflow-y: auto;
+
+        .debug-filtered {
+            display: none;
+        }
+
+        .debug-section-show {
+            flex-wrap: wrap;
+        }
+
+        .debug-section-hint {
+            flex-basis: 100%;
+            margin: 2px 4px 6px;
+            color: var(--tp-label-foreground-color);
+            line-height: 1.5;
+            white-space: normal;
+        }
+
+        .debug-changed > .tp-lblv_l {
+            color: $debugChangedColor;
+
+            &::before {
+                content: '● ';
+            }
+        }
+
+        .debug-has-changes > .tp-fldv_b .tp-fldv_t::after {
+            content: ' ●';
+            color: $debugChangedColor;
+        }
+
+        .debug-showing-before {
+            .debug-changed > .tp-lblv_l,
+            .debug-has-changes > .tp-fldv_b .tp-fldv_t::after {
+                color: $debugBeforeColor;
+            }
+        }
+    }
+
+    .debug-perfs {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    .debug-perf {
+        border: 2px solid $blue;
+
+        > div {
+            width: $statsPanelWidth * $statsPanelCount;
+            height: $statsPanelHeight;
+        }
+    }
+
+    .debug-perf-title {
+        margin: 0;
+        padding: 4px 8px;
+        font-family: monospace;
+        font-size: 11px;
+        color: $white;
+        background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    .debug-panel,
+    .debug-perfs {
+        z-index: 999999;
+    }
+}

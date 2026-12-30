@@ -1,0 +1,54 @@
+@use '../../../styles/abstracts/import.scss' as *;
+
+body {
+    > #app,
+    > #root {
+        .calibration {
+            user-select: none;
+            transition-duration: 0.1s;
+            transition-delay: $notesCardTransition;
+
+            &.show {
+                transition-duration: 0.5s;
+                transition-delay: 0s;
+
+                .calibration-note {
+                    @include notesCardShown;
+                }
+            }
+
+            &:not(.show) .calibration-note {
+                @include notesCardHidden;
+            }
+
+            .calibration-note {
+                @include notesCard;
+            }
+
+            .calibration-progress {
+                display: none;
+            }
+
+            &.is-calibrating {
+                .calibration-hint {
+                    display: none;
+                }
+
+                .calibration-progress {
+                    display: inline;
+                    animation: calibration-progress 0.8s ease-in-out infinite alternate;
+                }
+            }
+        }
+    }
+}
+
+@keyframes calibration-progress {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
